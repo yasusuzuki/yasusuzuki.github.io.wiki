@@ -1,1 +1,1 @@
- * [javaone](./javaone)
+ * [javaone](java/javaone)
