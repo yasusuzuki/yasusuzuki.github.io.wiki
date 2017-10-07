@@ -1,15 +1,11 @@
-
  * JavaEE
    * JavaEE 7 Tutorial
      * https://github.com/javaee/tutorial
      * https://docs.oracle.com/javaee/7/tutorial/index.html
-
  * Javaのまとめがいつも秀逸　http://etc9.hatenablog.com/entry/2016/02/11/213434
  * ３DエフェクトやWeb制作の情報がよい　https://ics.media/entry/category/webgl
  * 右クリックが遅いとき　RegeditでigfxDTCMを削除。　http://tatsunode.hatenablog.com/entry/2015/09/10/204551
-
  * フロントエンドにおいてModel-View-Controllerは死んだのか？ http://postd.cc/is-mvc-dead-for-the-frontend/
-
 
 
 == ホットトピック ==
