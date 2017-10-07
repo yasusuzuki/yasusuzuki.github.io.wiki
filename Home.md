@@ -7,7 +7,7 @@
  * 右クリックが遅いとき　RegeditでigfxDTCMを削除。　http://tatsunode.hatenablog.com/entry/2015/09/10/204551
  * フロントエンドにおいてModel-View-Controllerは死んだのか？ http://postd.cc/is-mvc-dead-for-the-frontend/
 
- * [wiki:java/javaone/javaone2017 JavaOne 2017]
+ * [ JavaOne 2017](java/javaone/javaone2017)
 
 == ホットトピック ==
  * [springframework](springframework)
