@@ -1,1 +1,1 @@
- * [javaone](java/javaone)
+ * [JavaOne 2017](javaone2017)
