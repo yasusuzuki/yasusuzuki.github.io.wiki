@@ -1,13 +1,18 @@
 
+
+## JavaOne 2017 出張報告 鈴木靖征 ##
  * 10月1日(日)から10月5日(木)まで、サンフランシスコで年に一度開催されるJavaOneに参加してきました
  * JavaSE9、JavaEE8のリリースが主なテーマでした。
- * JavaEEの開発が、Eclipse財団に移管されました。
+ * また、JavaEEの開発が、Eclipse財団に移管されたことも大きくとりあげられていました。
     * コミュニティによる開発から、少人数のコミッターによる開発に切り替えることでスピードアップを図るとのこと。スポンサー企業は引き続き変わらないですが、開発の体制などが大きく変わることになり、未来革新のJava基盤のバージョンアップの方針などには影響を与えるのではないかと注目しています。
  * クラウドやマイクロサービスなどは昨年と同じように、頻繁に議論されるキーワードでした。
  * 未来革新プロジェクトの動的制御のことをJavaEEの幹部レベルの方に説明し、いくつか助言をいただいてきました
-   * 同行していたOracle日本法人の方にも興味を持ってもらえたこともあり、来年はJavaOneのセッションに登壇することを口頭ながらも約束するところまでできました。
-   * 500個あるセッションの中で、今回、日系の会社・グループが登壇してプレゼンをするのは２グループ程度でした。来年はJavaOneで未来革新の技術を広めてくることになりそうです。
+   * 同行していたOracle日本法人の方にも興味を持ってもらえたこともあり、来年はJavaOneのセッションに登壇することを口頭ながらも約束してきました。
+   * ちなみに、500個あるセッションの中で、今回、日系の会社・グループが登壇してプレゼンをするのは２グループ程度でした。
+   * 来年はJavaOneで、未来革新プロジェクトの技術を世界に知らしめることになるので、残りの１年気を引き締めていこうと思います。
 
+ * 以下は、私が参加したセッションのメモです。最後のほうはまだ、文章がまとまっていないですが、最終版ではまとめあげる予定です。
+------------------------------------------------------------------------------------------------------------------
 ## CVC Ed Burns ##
 
 #### 概要 ####
@@ -20,7 +25,7 @@
  * JSON-BはJavaEE7の仕様策定までに間に合わなかったですが、JavaEE8には間に合いました
  * JavaEE7ベースで開発する人々は、だいたいたJacksonライブラリを使用していて、わざわざそのためだけにJavaEE8にアップグレードする必要はないかと思います
  * Q: JSFでUIコンポーネントを部品化する方法はいくつかありますがどういう基準で採用するのがよいですか？
- *     複合コンポーネント、JavaコードでFaceletsタグを生成する方法、カスタムタグ、タグファイル、タグハンドラーなど
+ * 複合コンポーネント、JavaコードでFaceletsタグを生成する方法、カスタムタグ、タグファイル、タグハンドラーなど
     * A: 基本は複合コンポーネントが良いと思います。JSF2で導入された新しい技術です
  * Q: 複合コンポーネントは性能に対して懸念があるというインターネットの情報があるのですか？
     * A: 複合コンポーネント自体はそれほど性能に問題があるとは思えません。あるとしたら、ELに気を付けてください。
@@ -44,13 +49,15 @@
     * "Continuous Delivery"という本が良いのでそちらをおすすめします。
     * グラデーションテストというものを採用してみてはどうｄ
 
-== Contemporary Java Web Applications with JSF 2.3 [CON2023] ==
+	
+------------------------------------------------------------------------------------------------------------------
+## Contemporary Java Web Applications with JSF 2.3 [CON2023] ##
 
-==== 概要 ====
+#### 概要 ####
  * 講演者：　Ed Burns, Oracle
  * JavaEE8の標準のUI技術であるJSFのバージョン2.3について変更点を説明してくれました。
 
-==== 内容 ====
+#### 内容 ####
  * 主要な変更点として以下の６つをあげてくれました。
  * １．Servlet 4のサーバープッシュ対応
    * JavaEE 8でServletのバージョンが４にアップグレードされました
@@ -92,7 +99,7 @@
  * Youtube
    * https://www.youtube.com/watch?v=yshXLB_HdhU
 
-== Powerful Lessons from Top Java EE Experts [CON7624] ==
+## Powerful Lessons from Top Java EE Experts [CON7624] ##
  * JavaEEの仕様策定の主要人物による、JavaEEの今後というテーマでパネルディスカッションが行われました。
    * 内容はほとんどJavaEEのEclipse財団への移管についてでした。
  * JavaEEの技術におけるライセンスをEclipse財団へ移すことになりました。
@@ -117,8 +124,8 @@
  * Eclipse財団での開発ルールは以下。策定プロセスは今までのJCPと変わることになります。
    * https://www.eclipse.org/projects/dev_process/
 
-
-== Java Keynote [KEY7692] ==
+------------------------------------------------------------------------------------------------------------------
+## Java Keynote [KEY7692] ##
 
  * JavaEEについて
    * JavaEEはEclipse財団に移管することをアナウンスしました。Eclipse財団で、スピード感のある開発が期待されています。
@@ -150,7 +157,9 @@
  * 講演の動画はこちら
    * https://www.oracle.com/javaone/on-demand.html
 
-== Panel: Accelerating the Adoption of Java EE 8 with MicroProfile [CON1825] ==
+   
+------------------------------------------------------------------------------------------------------------------
+## Panel: Accelerating the Adoption of Java EE 8 with MicroProfile [CON1825] ##
 IBM Kevin Sutter
 Redhat JBoss Mark Little
 Redhat John Clingan
@@ -179,8 +188,9 @@ Refeence Implementationといったものはなくなります。
 
 https://drive.google.com/file/d/0B7PK4ZIk1mjAUTJBem1FWTEwdDQ/view
 
-== Journey’s End: Collection and Reduction in the Streams API [TUT6118] ==
-==== 概要： ====
+------------------------------------------------------------------------------------------------------------------
+## Journey’s End: Collection and Reduction in the Streams API [TUT6118] ##
+#### 概要： ####
  * スピーカー：　Maurice Naftalin
  * Java8から導入されたStream APIやラムダという技術において、特にreduceとcollectorという一番わかりにくい終端操作を対比して説明してくれました。
  * Stream APIは複数の演算を並列処理化するための仕組みを持っています。
@@ -191,7 +201,7 @@ https://drive.google.com/file/d/0B7PK4ZIk1mjAUTJBem1FWTEwdDQ/view
  * また、Java10で、ラムダ式の文法がさらに変更される予定があり、Java8の今の文法で開発すると、後で書き直す必要もありえます。
  * ちなみに、説明はなかったものの、おそらく制約の強いforEach, reduce, collectの順に並列処理時の性能がよいんだろうなと思います。
 
-==== 内容： ====
+#### 内容： ####
  * 一番最初は、最も直観的にわかりやすいforEach()メソッドを使用して、配列内の各要素の総和を求める累積演算の例でした。
  * forEachで副作用のある処理をしようとすると、冒頭で説明したように、forEach()で並列処理化できない可能性がありコンパイルエラーになる例でした。
  * ただし、すべての並列処理不可能な記述がコンパイルでチェックされるわけではないので注意が必要です。
@@ -208,7 +218,7 @@ https://drive.google.com/file/d/0B7PK4ZIk1mjAUTJBem1FWTEwdDQ/view
  * ちなみにここでいうreduceは、数学的な用語で、和訳は、引き算ではなく、畳み込みと訳すのが適切なようです。
  * collector()はSQLの集計処理に似ていて、Group Byや、Havingと同等の処理が可能です。
 
-==== 感想： ====
+#### 感想： ####
  * いろいろと時間をかけて説明してくれたのですが、結局Java8のStream APIのJavadocに記載されていることを説明してくれているだけでした。
  * ただ、このセッションの解説なしで、Javadocを読んでも全然わからなかったと思います。
  * https://docs.oracle.com/javase/jp/8/docs/api/
@@ -255,17 +265,17 @@ collect(groupingBy(Person::getAge,counting())       //Map<Ineger,Long>
  * 10 Subtle Mistakes When Using the Streams API
    * https://blog.jooq.org/2014/06/13/java-8-friday-10-subtle-mistakes-when-using-the-streams-api/
 
+------------------------------------------------------------------------------------------------------------------
+## Java EE Postmodernism [CON1622] ##
 
-== Java EE Postmodernism [CON1622] ==
-
-==== 概要： ====
+#### 概要： ####
  * 講演者：　Bert Ertman, Lumnis
  * JavaEEが今後どうなるのか展望を、過去の経緯をもとに説明してくれました
  * サーバレス、Baas、Faas、fPassなどといった、クラウド上でアプリケーションサーバ相当の機能を提供してくれるようになる時代では
  * 配置反映(deploy)モデルとしてのアプリケーションサーバ(つまりJavaEEの実装)は今後開発者からあまり意識されないようになり
  * ハードウェアからアプリケーションサーバ相当のサーバまですべてクラウドのホスト側で管理してくれるサーバレスが主要な方式になるでしょう
 
-==== 内容： ====
+#### 内容： ####
  * 2016年11月のガートナーの報告によると、2015年からJavaEEによるマーケット規模は縮小傾向にある
  * ベンダーやオープンソースのコミュニティは、JavaEE以外のものを開発することに熱心になりはじめているようです
  * 最近採用されるアーキテクチャの動向をみると、５層構造で業務ロジックをサーバ側に寄せる方式から
@@ -287,10 +297,10 @@ collect(groupingBy(Person::getAge,counting())       //Map<Ineger,Long>
  * 講演者Bert Ertmanの類似のプレゼンテーション
    * https://www.slideshare.net/ertmanb
 
+------------------------------------------------------------------------------------------------------------------
+## Java EE: Heavyweight or Lightweight—Mythbusters [CON5578] ##
 
-== Java EE: Heavyweight or Lightweight—Mythbusters [CON5578] ==
-
-==== 概要： ====
+#### 概要： ####
  * 講演者：　Adam Bien
  * 軽量とか重量の比較がよくありますが、講演者は、わざわざ軽量なアプリケーションサーバ（例えばJetty）に追加するよりも
  * 重量なアプリケーションサーバを使用して、不要なものを抜いていけばいいのではないかという主張でした。
@@ -303,9 +313,8 @@ collect(groupingBy(Person::getAge,counting())       //Map<Ineger,Long>
    * https://www.youtube.com/watch?v=LwimkQQDhio
 
 
-
 ------------------------------------------------------------------------------------------------------------------
-== Effective Design of RESTful APIs [CON1206] ==
+## Effective Design of RESTful APIs [CON1206] ##
 
  * 講演者：Mohamed Taman
  * ValidateAPI
@@ -336,45 +345,39 @@ collect(groupingBy(Person::getAge,counting())       //Map<Ineger,Long>
     * RESTのレスポンスの中に、次に利用できる機能のURLが入っている。
 
 
-
-
 ------------------------------------------------------------------------------------------------------------------
-Refactoring to Functional Style [CON7323]
-Venkat Subramaniam
+## Refactoring to Functional Style [CON7323] ##
+ * 講演者：　Venkat Subramaniam
 
  * 最初は、ファイルを読み込んで、条件に一致する行を絞り込むプログラムのコーディング
  * ３．Grouping
  * ４．Phtyagorean triplesの例：何をするのかがすごくわかりやすい
  * ５．sum of 
- !!! * flatMap --> flatMapは入れ子の構造のStreamを一元配列に変換する？？？
+  * flatMap --> flatMapは入れ子の構造のStreamを一元配列に変換する
  * やはり、サンプルは数学的な処理が多い。契約DBのようにいくつも入れ子になった構造データを
 　　処理しようとすると、どうしてもStreamではきれいに書けない。
 　　Streamは、一元配列だけに最適という結論でよいか？
  * lazyが一番のベネフィット
 
-
 ------------------------------------------------------------------------------------------------------------------
-Ask the JDK Architects [CON6119]
+## Ask the JDK Architects [CON6119] ##
 Mark Reinhold
 Brian Goetz
 Alex Buckley
 John Rose
 
-Java Virtual Machineのバージョン９で特に強調すべき仕様はなんですか？
-事実上のファイナルであれば
-
+ *Q: Java Virtual Machineのバージョン９で特に強調すべき仕様はなんですか？
+    * 事実上のファイナルであれば定数として取り扱うように
 
 https://www.youtube.com/watch?v=Pr2v9E_oPXI
 
-
 ------------------------------------------------------------------------------------------------------------------
-When Should You Look at GraphQL as an Alternative to REST APIs? [CON1673]]
+## When Should You Look at GraphQL as an Alternative to REST APIs? [CON1673]] ##
 Jobinesh Purushothaman
 GraphQL
 
-＝＝＝火曜日＝＝＝
 ------------------------------------------------------------------------------------------------------------------
-Going Reactive with Spring 5 and Project Reactor [CON1708]
+## Going Reactive with Spring 5 and Project Reactor [CON1708] ##
 https://www.youtube.com/watch?v=wBArLch07lw
 Mark Heckler
 Josh Long
@@ -382,12 +385,7 @@ Spring5から、ReactiveProgrammingがサポートされるようになった。
 https://github.com/spring-projects/spring-framework/wiki/What's-New-in-the-Spring-Framework#whats-new-in-spring-framework-5x
 
 ------------------------------------------------------------------------------------------------------------------
-欠席：　A Competitive Food Retail Architecture with Microservices [CON2486]
-Ansgar Brauner
-Sebastian Gauder
-
-------------------------------------------------------------------------------------------------------------------
-Delivering Better Code Faster with Spock [CON6182]　Burk Hufnagel
+# Delivering Better Code Faster with Spock [CON6182]　Burk Hufnagel #
 https://vimeo.com/154136945
 SpockというGroovyで動作するテストフレームワーク。JUnitが有名だが、テストコードを
 簡潔にすることができるし、結果もわかりやすい。さらに、単体テストだけでなく、UATレベル
@@ -402,20 +400,16 @@ Unit:   Spock - JUnit
 Mock/Spy: Spock Mockito
 
 
-
 ------------------------------------------------------------------------------------------------------------------
-Transactions for Microservices? Really? [CON1725]
+## Transactions for Microservices? Really? [CON1725] ##
 Mark Little
 Tom Jenkinson
 
-------------------------------------------------------------------------------------------------------------------
-What’s New in JAX-RS 2.1? [CON3625]
+## What’s New in JAX-RS 2.1? [CON3625] ##
 David Delabassee
 
-
-
 ------------------------------------------------------------------------------------------------------------------
-Developer Keynote [KEY7383]
+## Developer Keynote [KEY7383] ##
 
 開発者の動線が、クラウド化とマイクロサービス化によってどう変わるかという解説でした。
 ただ、Oracleのセールス色が強かったので、そこは、中立的に見るべきものでした。
@@ -435,9 +429,7 @@ Developer Keynote [KEY7383]
 https://www.oracle.com/openworld/on-demand.html?bcid=5600354378001
 
 ------------------------------------------------------------------------------------------------------------------
-
-------------------------------------------------------------------------------------------------------------------
-JCPパーティ
+## JCPパーティ ##
 　UFJの高橋さんとお会いした。JavaEE9はあきらめて、Springでいくそうだ。
 　基幹システムではまだ実現していないものの、Cloudの方針で進めており、
 　理由がなければCloudにする方向のようだ。ただし、Clouldの魅力である、
@@ -445,39 +437,33 @@ JCPパーティ
 　起動できなかったりすることがあり、そういった障害の分析にかなり手間がかかっている模様。
 
 
-＝＝＝水曜日＝＝＝
 ------------------------------------------------------------------------------------------------------------------
-
- 
-------------------------------------------------------------------------------------------------------------------
-The Java EE-stic (=No Dependencies) Way to Develop HTML5 Applications [CON5567]
+## The Java EE-stic (=No Dependencies) Way to Develop HTML5 Applications [CON5567] ##
 Adam Bien
 
 
 ------------------------------------------------------------------------------------------------------------------
-
-------------------------------------------------------------------------------------------------------------------
-TestContainers: Integration Testing Without the Hassle [CON3827]
+## TestContainers: Integration Testing Without the Hassle [CON3827] ##
 Anton Arhipov
 
-
 ------------------------------------------------------------------------------------------------------------------
-Java EE 7 with Apache Spark for the World’s Largest Credit Card Core Systems [CON4998]
+## Java EE 7 with Apache Spark for the World’s Largest Credit Card Core Systems [CON4998] ##
 Hirofumi Iwasaki
 Ville Misaki
 
 ------------------------------------------------------------------------------------------------------------------
-Selenium Testing Patterns Reloaded [CON3276]
+## Selenium Testing Patterns Reloaded [CON3276] ##
 Jorge Hidalgo
 Vicente Gonzalez Arellano
 
 ------------------------------------------------------------------------------------------------------------------
-JavaScript: Does It Make Sense In Large Web and Mobile Apps? [CON5172]
+## JavaScript: Does It Make Sense In Large Web and Mobile Apps? [CON5172] ##
 Geertjan Wielenga
 John Sim
 
 ------------------------------------------------------------------------------------------------------------------
-Java Test Automation for REST, Web, and Mobile [CON6070]
+## Java Test Automation for REST, Web, and Mobile [CON6070] ##
 Edson Yanaga
 Elias Nogueira
+
 
