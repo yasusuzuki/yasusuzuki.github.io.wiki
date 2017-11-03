@@ -24,3 +24,6 @@
 
 * Natural Software
 ** http://www.naturalsoftware.jp/entry/20111129/1322534525
+
+* Ryuzee DevOps/Lean Startup/ALM
+** https://slide.meguro.ryuzee.com/slides/71
