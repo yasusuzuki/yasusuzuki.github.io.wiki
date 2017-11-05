@@ -27,3 +27,18 @@
 
 * Ryuzee DevOps/Lean Startup/ALM
 ** https://slide.meguro.ryuzee.com/slides/71
+
+* DevOpsの記事一覧
+** http://www.atmarkit.co.jp/ait/subtop/features/kwd/devops.html
+
+* Google検索 DevOps JSOX
+** https://www.google.co.jp/search?q=devops+jsox&oq=devops+jsox&aqs=chrome.0.69i59j0j69i60j0j69i60j0.13263j0j7&sourceid=chrome&ie=UTF-8
+
+* GoogleのDevOps
+** https://www.slideshare.net/enakai/googledevops
+
+* DevOpsの原典 Flickr社の10 deploys per day dev and ops cooperation
+** https://www.slideshare.net/jallspaw/10-deploys-per-day-dev-and-ops-cooperation-at-flickr
+
+* DevOpsのツール
+** http://tracpath.com/works/devops/11_topics_for_devops/
