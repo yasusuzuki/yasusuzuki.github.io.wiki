@@ -12,12 +12,13 @@
 
  * コンテナにはOSイメージを持つが、/etc/以下を読み込まない
 
- * Docker image
- * Docker Container --- 
+## Docker関連の用語 ##
+ * Docker image --- 
+ * Docker Container --- Docker imageとプラスアルファで稼働しているプロセスが書き込んだファイルを取って場所 
  * Docker Engine --- Docker Containerを実行する基盤のイメージ。dockerデーモンと同じ
  * Docker CE/EE --- Dockerのインストールタイプ。Commercial EditionとEnterprise Edition
- * Docker Machine
- * Docker compose - 一度に複数のコンテナを利用したサービスを構築できる
+ * Docker Machine --- リモートでDockerイメージをデプロイする場合のソフトウェア？？
+ * Docker Compose - 一度に複数のコンテナを利用したサービスを構築できる。Kuberntesなどと競合することになる。
  * DockerHub --- Dockerイメージを補完するリポジトリ
  * Docker Swarm/Docker Compose/Docker Machine
  * Apache Mesos/Kubernetes/Flynn/OpenShift
@@ -26,11 +27,12 @@
    * https://www.slideshare.net/dcubeio/ansible-72056386
  * Dockerの場合は、ホストOSの代わりに、ベースOSと呼ぶ。
 
-## 仮想化の動機 ##
- * ハードウェア能力の向上により、以前ホストの切り売りをしていたように、複数のアプリケーションを起動できるようになった背景
- * 
+
 
 ## 疑問 ##
+ * なぜ今仮想化？
+   * ハードウェア能力の向上により、以前ホストの切り売りをしていたように、複数のアプリケーションを起動できるようになった背景
+ 
  * ライブラリの違いであれば、Javaのアプリケーションサーバを複数インスタンス作成すれば？
  * Docker runとstartの違い
    * イメージからコンテナを開始するのがはrun。コンテナの停止はkill/stop。コンテナ指定して開始はstart。廃棄はrm。
