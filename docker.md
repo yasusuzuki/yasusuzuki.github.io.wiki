@@ -1,10 +1,13 @@
 ## Docker ##
-
- * ホスト型は　VMWare Server/WorkStation/Player, VirtualBox, KVM, Xen, Hyper-V
- * ホスト型は、ホストOSが起動されていて、その上で、ゲストOSが稼働する。
- * ハイパーバイザ型 MicrosoftのHyper-V	
- * ハイパーバイザ型はOSは１つだけ稼働している
-
+ * コンテナ型の仮想化ソフトウェア
+   * 他には、ハイパーバイザ型とホスト型がある
+   * ホスト型はホストOSが起動されていて、その上で、さらにゲストOSが稼働する
+     * 　VMWare Server/WorkStation/Player, VirtualBox
+   * ハイパーバイザ型 MicrosoftのHyper-V, LinuxのKernel-based Virtual Machine(KVM), Xen	
+     * ハイパーバイザ型にはホストOSは存在せず、１つだけハイパーバイザが稼働していて、その上でゲストOSが稼働する
+ * コンテナ型の仮想化は
+   * 処理速度が速い
+   * 
  * コンテナ型は、開発環境間や開発環境と本番環境間の違いに向いている
  * システムライブラリのバージョンアップをしてだめならすぐ戻せる。使い捨て可能な稼働環境
  * イミュータブル・インフラストラクチャが可能
