@@ -1,12 +1,28 @@
 ## Docker ##
- * コンテナ型の仮想化ソフトウェア
+ * Dockerはコンテナ型の仮想化ソフトウェアの一つ
    * 他には、ハイパーバイザ型とホスト型がある
    * ホスト型はホストOSが起動されていて、その上で、さらにゲストOSが稼働する
      * 　VMWare Server/WorkStation/Player, VirtualBox
    * ハイパーバイザ型 MicrosoftのHyper-V, LinuxのKernel-based Virtual Machine(KVM), Xen	
      * ハイパーバイザ型にはホストOSは存在せず、１つだけハイパーバイザが稼働していて、その上でゲストOSが稼働する
- * コンテナ型の仮想化は
+ * ハイパーバイザ型やホスト型は
+   * 余ったCPUリソースを別のアプリケーションに使いたいが、アプリケーションが必要とする環境が違うため隔離したい
+ * コンテナ型の仮想化は、他のと比べて
    * 処理速度が速い
+   * ディスクの消費量が少ない　　　－－－　コピーオンライト方式による差分管理により実現される
+   * メモリの消費量が少ない　　　　－－－　ホストOSのカーネルリソースを共有するので、追加のメモリを消費しない
+   * ポータビリティ　－－－　他の仮想環境と違い、実行イメージのファイルをまとめて別の環境に移動するのが簡単
+ * ポータビリティ
+   * 検証環境を使い捨てできる。例：JDK9にアップグレードして、不要になったりした場合に、切り戻しの作業の必要がない。
+   * 本番環境とテスト環境、開発環境の差異がなくなる。
+       * テスト環境と本番環境に差異があるのよくある。情報統制のため本番環境からファイルシステムをそのままコピーできなかったりするので、どこに差異があるのか探すこと、その差異を埋めるのは、以外と手間
+   * アプリケーションとその他環境をまとめて簡単に移植できるので、それが、構築済みの環境(例えばLinux Debian環境とか、PostgresSQL DB環境とか)が世に出回りやすい。
+ * Dockerは、アプリケーションを開発・移動・実行するためのプラットフォーム。 
+
+   * 環境を簡単に統一できる
+      * 開発環境とテスト環境／本番環境との差異をなくすことができる
+      * ホスト型やハイパーバイザ型を開発環境に導入するのが難しい
+      * Dockerならば、
    * 
  * コンテナ型は、開発環境間や開発環境と本番環境間の違いに向いている
  * システムライブラリのバージョンアップをしてだめならすぐ戻せる。使い捨て可能な稼働環境
@@ -16,9 +32,10 @@
  * コンテナにはOSイメージを持つが、/etc/以下を読み込まない
 
 ## Docker関連の用語 ##
- * Docker image --- 
- * Docker Container --- Docker imageとプラスアルファで稼働しているプロセスが書き込んだファイルを取って場所 
- * Docker Engine --- Docker Containerを実行する基盤のイメージ。dockerデーモンと同じ
+ * Docker イメージ --- Dockerコンテナの元。ルートファイルシステム対する変更を集めたもの。Dockerイメージを編集することはできず、代わりにそのDockerイメージに対する差分Dockerイメージを追加することで編集を実現します。
+ * Docker コンテナ --- Dockerイメージをもとに、指定したプロセスを隔離された状態で起動するために必要なファイルとメモリ領域をコンテナと呼びます。コンテナ内で稼働しているプロセスが出力したファイルはコンテナが保持します。
+ * Docker エンジン --- Dockerコンテナを実行する基盤のイメージ。dockerデーモンと同じ
+ * ベースOS --- Dockerコンテナを稼働させるOS。他の仮想化技術ではホストOSと呼ぶ。
  * Docker CE/EE --- Dockerのインストールタイプ。Commercial EditionとEnterprise Edition
  * Docker Machine --- リモートでDockerイメージをデプロイする場合のソフトウェア？？
  * Docker Compose - 一度に複数のコンテナを利用したサービスを構築できる。Kuberntesなどと競合することになる。
@@ -28,7 +45,7 @@
  * Vagrant  --- VMWareやVirtualBoxの仮想化ソフトの設定ツール
  * Puppet／Chef／Ansible --- Infrastracture as Code のBoot Strapping/Configuration/OrchestrationのうちのConfiguration.環境を自動構築してくれる
    * https://www.slideshare.net/dcubeio/ansible-72056386
- * Dockerの場合は、ホストOSの代わりに、ベースOSと呼ぶ。
+
 
 
 
@@ -135,7 +152,20 @@
   * 2013Python ConferenceでSolomon Hykesが提唱して開始されたのがDockerプロジェクト
   * この資料では歴史的経緯も多く含まれる、良い資料
   * 当初は、サーバ統合やシステム基盤に左右されないアプリ開発を目的としていた
+  * サーバリソースの効率的な運用だけを求めるのであれば、Dockerは向かない
+  * 開発環境と本番環境との差異をなくしたい、リリースサイクルを短くしたい、とかスケールアウトしたいとかもなければ、見合わない。
+  * 開発環境のためのDockerならばお手軽。ただし、本番運用のためだとすると敷居は高い。
+  * 都市伝説#21：コンテナ内のデータを外に持ち出すのが大変
+  * 都市伝説#26：Dockerfileのビルドに時間がかかる
+  * 都市伝説#42：Docker環境は監視できない
+  * 都市伝説#44：セキュリティに問題がある
   * https://www.slideshare.net/zembutsu/docker-expectations-and-reality
+
+* 高負荷時にDockerのI/Oはタイムアウトを連発するため、そのままでは、本番環境には向かないが、チューニングで改善はできる
+  * ベアメタル環境とDockerコンテナ環境の性能比較
+  * https://thinkit.co.jp/story/2015/03/27/5775
+  * 改善テスト
+  * https://thinkit.co.jp/story/2015/05/26/6037
 
 * Dockerの本番運用：失敗の歴史
   * 賛否両論を巻き起こす、有名なBlog記事
@@ -155,6 +185,20 @@
   * http://staycreative.jp/2015/12/docker-production-hard-things/
 * 事例から考えるDockerの本番利用に必要なこと
   * https://thinkit.co.jp/article/9701
+
+* 本番でDockerを利用しているのはDocker採用者の58%
+  * https://www.slideshare.net/zembutsu/docker-expectations-and-reality
+
+
+## Docker関連 ##
+
+* rkt --- Dockerの代替。DockerはRoot権限で実行するDockerdによりアプリを稼働させるので根本的にセキュリティ懸念があった。rktはその課題を解決したアーキテクチャを取っている。
+* Apache Mesos --- Dockerなどをクラスタ化して、空いたリソースを見つけてそのプロセスにリクエストを渡す、ロードバランサー的なもの。Docker Swarmの代替。
+* Google Kubernetes --- Dockerなどをクラスタ化して、自動でスケールアウトしてくれる。Docker Swarmの代替。
+* rancher
+
+* nomad
+
 
 ## 重要なリンク ##
 
