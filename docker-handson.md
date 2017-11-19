@@ -9,6 +9,13 @@
 
 `docker rm -f $(docker ps -a -q)`
 
+* ベースOS側のファイルシステムをマウントする場合はこんな感じ
+
+`docker run -v /c/Users/ebi/Desktop/testdir:/usr/local/apache2/htdocs -p 8888:80 -d httpd`
+
+* 稼働中のコンテナにSSHのようにアクセスする 
+
+`docker exec -it NAME /bin/bash`
 
 ## Docker Toolboxで注意する事 ##
 * コンテナにアクセスするときは、localhostではなく192.168.99.100のIPアドレスを指定する。
