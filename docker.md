@@ -34,9 +34,10 @@
 * コンテナそのものの安定性に懸念がある
   * コンテナで隠ぺいされている分、いくらか追加性能コストがかかる。
   * Linux上で稼働するならそこそこ安定するかもしれないが、なぜならLinxuコンテナはLinux2.4～2.6の間でずいんぶん前に追加された機能
+    * LinuxのDockerが、Linuxのlibcontainer(lxc)を経由せず、直接カーネルのコンテナ機能にアクセスしはじめたのは、Docker0.9から
   * ただし、Linux以外では新機能の可能性あり(ホストシステムやz/OSではどうか？)
   * Windows上では、いまままでDocker Toolboxと称して中では、VirtualBoxを使用した仮想マシン上でLinuxを起動していた
-  * Windows10からHyper-Vという仮想技術を使用して直接Dockerを起動できるようになったが、最近の話。
+  * Windows10からHyper-Vという仮想技術を使用して直接Dockerを起動できるようになったが、最近の話。2016年7月に正式リリース。
 
 ## Docker関連の用語 ##
  * Docker イメージ --- Dockerコンテナの元。ルートファイルシステム対する変更を集めたもの。Dockerイメージを編集することはできず、代わりにそのDockerイメージに対する差分Dockerイメージを追加することで編集を実現します。
@@ -44,6 +45,8 @@
  * Docker エンジン --- Dockerコンテナを実行する基盤のイメージ。dockerデーモンと同じ
  * ベースOS --- Dockerコンテナを稼働させるOS。他の仮想化技術ではホストOSと呼ぶ。
  * Docker CE/EE --- Dockerのインストールタイプ。Commercial EditionとEnterprise Edition
+   * Docker Toolbox --- 
+   * Docker for Win --- WindowsのHyper-Vという仮想化技術をつかってDockerを実現しているDockerのバージョン。 
  * Docker Machine --- リモートでDockerイメージをデプロイする場合のソフトウェア？？
  * Docker Compose - 一度に複数のコンテナを利用したサービスを構築できる。Kuberntesなどと競合することになる。
  * DockerHub --- Dockerイメージを補完するリポジトリ
