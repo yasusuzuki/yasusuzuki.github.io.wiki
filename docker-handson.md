@@ -18,7 +18,7 @@
 `docker exec -it NAME /bin/bash`
 
 ## Docker Toolboxで注意する事 ##
-* コンテナにアクセスするときは、localhostではなく192.168.99.100のIPアドレスを指定する。
+* コンテナにアクセスするときは、localhostではなく192.168.99.100のIPアドレスを指定する。Docker Toolboxは、内部でDocker MachineでDockerホストを作成し、そこでコンテナを起動するが、そのデフォルト設定が192.168.99.100。
 ```
 yasu@dynamics MINGW64 ~
 $ docker-machine.exe ls
