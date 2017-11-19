@@ -5,13 +5,15 @@
      * 　VMWare Server/WorkStation/Player, VirtualBox
    * ハイパーバイザ型 MicrosoftのHyper-V, LinuxのKernel-based Virtual Machine(KVM), Xen	
      * ハイパーバイザ型にはホストOSは存在せず、１つだけハイパーバイザが稼働していて、その上でゲストOSが稼働する
- * ハイパーバイザ型やホスト型は
-   * 余ったCPUリソースを別のアプリケーションに使いたいが、アプリケーションが必要とする環境が違うため隔離したい
+ * ハイパーバイザ型やホスト型の仮想化技術は、以下を実現できる
+   * アプリの高密度化　－－－　巨大なCPUリソースを別のアプリケーションに使いたいが、アプリケーションが必要とする環境が違ったり、道連れで落ちたりすることを防ぐために、隔離したい
  * コンテナ型の仮想化は、他のと比べて
-   * 処理速度が速い
+   * 起動速度が速い　－－－　ゲストOSを起動する必要がないから
    * ディスクの消費量が少ない　　　－－－　コピーオンライト方式による差分管理により実現される
    * メモリの消費量が少ない　　　　－－－　ホストOSのカーネルリソースを共有するので、追加のメモリを消費しない
+ * Dockerはさらに
    * ポータビリティ　－－－　他の仮想環境と違い、実行イメージのファイルをまとめて別の環境に移動するのが簡単
+   * 構築手順のコード化　－－－　Dockerfileを利用して、同じ環境を何度も再現できる。
  * ポータビリティ
    * 検証環境を使い捨てできる。例：JDK9にアップグレードして、不要になったりした場合に、切り戻しの作業の必要がない。
    * 本番環境とテスト環境、開発環境の差異がなくなる。
@@ -50,27 +52,32 @@
 
 
 ## 疑問 ##
- * なぜ今仮想化？
-   * ハードウェア能力の向上により、以前ホストの切り売りをしていたように、複数のアプリケーションを起動できるようになった背景
- 
- * ライブラリの違いであれば、Javaのアプリケーションサーバを複数インスタンス作成すれば？
- * Docker runとstartの違い
-   * イメージからコンテナを開始するのがはrun。コンテナの停止はkill/stop。コンテナ指定して開始はstart。廃棄はrm。
-   * docker psは稼働している状態のコンテナだけ表示。docker ps -a は停止状態(Exited)も表示する
-   * 停止状態から廃棄するのがrm
-   * 停止すると稼働状態で作成されたファイルなどはすべて破棄される。ただしベースOSにマウントされたものは保存される。
-   * https://qiita.com/hihihiroro/items/6dda871dc2566801a6da
- * Dockerコンテナ内で、イメージファイル内のファイルを上書きするとどうなるか？
-   * A. DockerはCopy On Write方式を採用している。同じ環境を何度も再現するため、稼働中のコンテナが直接イメージファイルを上書きするようなことはしない。読み込み専用のイメージファイル(イメージ層)の代わりに、書き込み可能なエリア（コンテナ層）にコピーしてから上書き。
-   * https://www.slideshare.net/zembutsu/docker-images-containers-and-lifecycle
-   * コンテナ層はコンテナが作成される(docker run)たびに/var/lib/docker/containers直下の各コンテナが持つUUIDと同じフォルダが作成される
-   * 稼働中のコンテナ内のプロセスが、イメージ層に存在するファイルを上書きする際、このコンテナ層にコピーして書き込まれる。
-   * 当然、コンテナ内のプロセスが新しく作成するファイルも、このコンテナ層に新規作成される。
-   * この状態で、docer commitすると、上書き／新規作成されたファイルの差分が、イメージ差分として
-   * http://docs.docker.jp/engine/userguide/storagedriver/imagesandcontainers.html
- * セキュリティは大丈夫か？
- * 本番環境でも耐えれるか？
-   * データベースサーバは別コンテナ
+* なぜ今仮想化？
+  * ハードウェア能力の向上により、以前ホストの切り売りをしていたように、複数のアプリケーションを起動できるようになった背景
+* ライブラリの違いであれば、Javaのアプリケーションサーバを複数インスタンス作成すれば？
+* Docker runとstartの違い
+  * イメージからコンテナを開始するのがはrun。コンテナの停止はkill/stop。コンテナ指定して開始はstart。廃棄はrm。
+  * docker psは稼働している状態のコンテナだけ表示。docker ps -a は停止状態(Exited)も表示する
+  * 停止状態から廃棄するのがrm
+  * 停止すると稼働状態で作成されたファイルなどはすべて破棄される。ただしベースOSにマウントされたものは保存される。
+  * https://qiita.com/hihihiroro/items/6dda871dc2566801a6da
+* Dockerコンテナ内で、イメージファイル内のファイルを上書きするとどうなるか？
+  * A. DockerはCopy On Write方式を採用している。同じ環境を何度も再現するため、稼働中のコンテナが直接イメージファイルを上書きするようなことはしない。読み込み専用のイメージファイル(イメージ層)の代わりに、書き込み可能なエリア（コンテナ層）にコピーしてから上書き。
+  * https://www.slideshare.net/zembutsu/docker-images-containers-and-lifecycle
+  * コンテナ層はコンテナが作成される(docker run)たびに/var/lib/docker/containers直下の各コンテナが持つUUIDと同じフォルダが作成される
+  * 稼働中のコンテナ内のプロセスが、イメージ層に存在するファイルを上書きする際、このコンテナ層にコピーして書き込まれる。
+  * 当然、コンテナ内のプロセスが新しく作成するファイルも、このコンテナ層に新規作成される。
+  * この状態で、docer commitすると、上書き／新規作成されたファイルの差分が、イメージ差分として
+  * http://docs.docker.jp/engine/userguide/storagedriver/imagesandcontainers.html
+* セキュリティは大丈夫か？
+* 本番環境でも耐えれるか？
+
+* １コンテナ１プロセスというが、それだとコンテナ同士のI/Oが増加し、性能が落ちないか？
+  * 一番気になるのがアプリとDBサーバの通信
+
+* コンテナはDockerfileで自動生成できるが、お試しでいろいろ実現したいのにいきなり手順書を書くのは手間ではないか？
+  * ベースOS側から直接ファイルのコピーはできる。docker cpコマンド。ただし、docker commitしてイメージを作成することになるので、思想に反する
+
 
 
 ##  Dockerのメリット 採用基準  ##
@@ -131,13 +138,44 @@
   * http://deeeet.com/writing/2013/12/16/where-are-docker-images-storede/
 
 * Dockerイメージの理解とコンテナのライフサイクル
-  * 
   * https://www.slideshare.net/zembutsu/docker-images-containers-and-lifecycle
 
 * Dockerのコンテナは、ベースOS上のファイルシステムで、どのように表現されるか？
   * イメージ、コンテナ、ストレージ・ドライバの理解
   * http://docs.docker.jp/engine/userguide/storagedriver/imagesandcontainers.html
 
+* Dockerイメージ管理の内部構造
+  * docker start/stop/restart save/export/loadの説明
+  * https://www.slideshare.net/enakai/docker-43975886
+
+
+* Dockerのディスクについて ～ファイルシステム・マウント方法など～
+  * Device MapperとLVM
+  * Dockerのデータボリュームを使用したデータの永続化方法は２種類：
+    * 1. データボリュームの作成：イメージ層やコンテナ層とは別の層を作る(Dockerがデータボリュームを管理)
+    * 2. データボリュームのマウント：Docker外のシステムとは関係ないホストにマウントする(Dockerが管理しないのでコンテナごとに隔離できない。ただし、性能はこちらがよさそう。)
+    * 1．と2．の派生形で、データコンテナを作成する方法(アプリが稼働するコンテナ以外にもう一つコンテナを作成し、その別のコンテナが2の方式をとる)
+  * https://www.slideshare.net/HommasSlide/docker-52965982
+
+* Docker調査20150704 本間さん
+  * Dockerを起動したり落としたり、したときの/var/lib/dockerの変化を調べてくれています。
+  * https://www.slideshare.net/HommasSlide/docker20150704?next_slideshow=1
+
+* Dockerを支える技術　中井悦司さん ☆☆☆
+  * 資料の内容は以下。Dockerのコンテナを起動させる部分は、Linuxのカーネルに搭載されている機能。その機能を説明している。
+    * Linuxコンテナ／Device MapperとThin Provisioning／Network Namespace／systemdとcgroups
+  * Linuxコンテナでは、Linuxカーネルが以下の要素をコンテナ内と外で分離する
+  * ファイルシステムの分離／ホストネームの分離／IPCの分離／ユーザ（UID／GID）の分離／プロセステーブルの分離／ネットワーク設定の分離／リソース配分の制御
+  * 参考資料には、さらに細かい資料が搭載されている。余裕があればぜひ見たい。
+  * https://www.slideshare.net/enakai/docker-34668707
+
+* "Docker is NOT Container." ~ Dockerとコンテナ技術、PaaSの関係を理解する 中井悦司さん
+  * 開発環境とテスト環境の「環境の差異による問題」を防げる
+  * Dockerfileにより、環境をバージョン管理できる
+  * https://www.slideshare.net/enakai/docker-is-not-container-dockerpaas?next_slideshow=1
+
+* Docker入門-基礎編 いまから始めるDocker管理【2nd Edition】 前佛さん
+  * https://www.slideshare.net/zembutsu/introduction-to-docker-management-and-operations-2nd?next_slideshow=1
 
 ## 最新動向 ##
 
@@ -177,6 +215,19 @@
   * I/Oが遅い
    * https://thinkit.co.jp/article/2127
 
+* Dockerが抱えるネットワークの課題
+  * Dockerの課題
+    * 1. ライブマイグレーションができない　<- VMWareやHyper-Vでは対応できている
+    * 2. Windows非対応 <- Windows10で対応
+    * 3. ネットワークの設定が煩雑になりやすい　←これがメインのトピック
+  * Dockerは１アプリ１コンテナが標準（でないと、隔離する意味がない）
+  * Dockerコンテナ内のプロセスが外部と通信するにはNATが必要
+  * そのため、アプリ間のネットワーク設定が煩雑になりやすい。以下のようなブリッジが対応してくれる
+    * Docker Bridge
+    * Open vSwitch 
+  * https://www.slideshare.net/tanksuzuki/docker-50795626
+
+
 ## 本番実績 ##
 
 * 基本的にGoogleで「docker 本番環境」で検索する
@@ -193,8 +244,13 @@
 ## Docker関連 ##
 
 * rkt --- Dockerの代替。DockerはRoot権限で実行するDockerdによりアプリを稼働させるので根本的にセキュリティ懸念があった。rktはその課題を解決したアーキテクチャを取っている。
-* Apache Mesos --- Dockerなどをクラスタ化して、空いたリソースを見つけてそのプロセスにリクエストを渡す、ロードバランサー的なもの。Docker Swarmの代替。
-* Google Kubernetes --- Dockerなどをクラスタ化して、自動でスケールアウトしてくれる。Docker Swarmの代替。
+* オーケストレーションツール Mesos／Kubernetes／Swarm
+  * Apache Mesos --- Dockerなどをクラスタ化して、空いたリソースを見つけてそのプロセスにリクエストを渡す、ロードバランサー的なもの
+  * Google Kubernetes --- Dockerなどをクラスタ化して、自動でスケールアウトしてくれる
+  * Docker Swarm ---
+  * KubernetesよりSwarmのほうが性能はよい
+  * https://www.creationline.com/lab/13762
+
 * rancher
 
 * nomad
